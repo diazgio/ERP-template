@@ -7,3 +7,11 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+user_1 = User.find_or_create_by!(email_address: "user1@example.com") do |user|
+  user.password = "password"
+  user.first_name = "User"
+  user.last_name = "One"
+end
+
+puts "Created or found user: #{user_1.full_name} with email: #{user_1.email_address}"
