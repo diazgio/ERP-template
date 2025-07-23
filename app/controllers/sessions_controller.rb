@@ -1,6 +1,11 @@
 class SessionsController < ApplicationController
-  allow_unauthenticated_access only: %i[ new create ]
+  allow_unauthenticated_access only: %i[ new create show ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
+
+  def show
+    # Redirect GET /session to login form
+    redirect_to new_session_path
+  end
 
   def new
   end
@@ -16,6 +21,16 @@ class SessionsController < ApplicationController
 
   def destroy
     terminate_session
-    redirect_to new_session_path
+    redirect_to after_logout_url, notice: "You have been successfully logged out."
+  end
+
+  private
+
+  def after_logout_url
+    # Check if there's a return_to parameter (for redirecting back to a specific page)
+    return params[:return_to] if params[:return_to].present? && params[:return_to].starts_with?('/')
+    
+    # Default logout destination
+    new_session_path
   end
 end

@@ -35,7 +35,16 @@ module Authentication
     end
 
     def after_authentication_url
-      session.delete(:return_to_after_authenticating) || root_url
+      return session.delete(:return_to_after_authenticating) if session[:return_to_after_authenticating]
+      
+      # Redirect based on user role
+      if Current.user&.platform_admin?
+        platform_admins_root_url
+      elsif Current.user&.organization_admin? || Current.user&.organization
+        organization_admins_root_url
+      else
+        root_url
+      end
     end
 
     def start_new_session_for(user)

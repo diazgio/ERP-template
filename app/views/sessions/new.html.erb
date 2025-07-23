@@ -9,6 +9,18 @@
 
   <h1 class="font-bold text-4xl">Sign in</h1>
 
+  <% if Rails.env.development? %>
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-4">
+      <h3 class="font-medium text-blue-800 mb-2">Development Credentials</h3>
+      <div class="text-sm text-blue-700 space-y-1">
+        <p><strong>Platform Admin:</strong> admin@platform.com</p>
+        <p><strong>Organization Admin:</strong> admin@example.com</p>
+        <p><strong>Organization User:</strong> user@example.com</p>
+        <p class="text-xs mt-1">Password for all: <code class="bg-blue-100 px-1 rounded">password</code></p>
+      </div>
+    </div>
+  <% end %>
+
   <%= form_with url: session_url, class: "contents" do |form| %>
     <div class="my-5">
       <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
