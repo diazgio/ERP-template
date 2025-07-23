@@ -1,0 +1,63 @@
+<div class="space-y-6">
+  <div class="bg-white shadow rounded-lg p-6">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @organization.name %> Dashboard</h1>
+    <p class="text-gray-600 mb-6"><%= @organization.description if @organization.description.present? %></p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-green-50 p-6 rounded-lg">
+        <h3 class="text-lg font-semibold text-green-900">Organization Users</h3>
+        <p class="text-3xl font-bold text-green-600"><%= @users_count %></p>
+      </div>
+      
+      <div class="bg-blue-50 p-6 rounded-lg">
+        <h3 class="text-lg font-semibold text-blue-900">Available Roles</h3>
+        <p class="text-3xl font-bold text-blue-600"><%= @roles_count %></p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+        <div class="space-y-2">
+          <%= link_to "Manage Users", organization_admins_users_path, 
+                      class: "block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+          <%= link_to "Manage Roles", organization_admins_roles_path, 
+                      class: "block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+          <%= link_to "Organization Settings", organization_admins_settings_path, 
+                      class: "block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700" %>
+        </div>
+      </div>
+      
+      <div>
+        <h2 class="text-xl font-semibold mb-4">Recent Users</h2>
+        <div class="space-y-2">
+          <% @recent_users.each do |user| %>
+            <div class="border rounded p-3">
+              <h4 class="font-medium"><%= user.full_name %></h4>
+              <p class="text-sm text-gray-600"><%= user.email_address %></p>
+              <p class="text-xs text-gray-400">Joined <%= time_ago_in_words(user.created_at) %> ago</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4">Organization Information</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <p><strong>Domain:</strong> <%= @organization.domain %></p>
+        <p><strong>Industry:</strong> <%= @organization.industry || "Not specified" %></p>
+      </div>
+      <div>
+        <p><strong>Time Zone:</strong> <%= @organization.time_zone %></p>
+        <p><strong>Status:</strong> 
+          <span class="px-2 py-1 rounded text-sm <%= @organization.active? ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+            <%= @organization.status.capitalize %>
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

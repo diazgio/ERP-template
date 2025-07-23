@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= Current.organization&.name || "Organization" %> - ERP Template</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="organization-admin-layout">
+    <nav class="navbar bg-green-600 text-white p-4">
+      <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <%= link_to Current.organization&.name || "Organization", organization_admins_root_path, class: "text-xl font-bold" %>
+          <span class="text-green-200">|</span>
+          <%= link_to "Dashboard", organization_admins_dashboard_path, class: "hover:text-green-200" %>
+          <%= link_to "Users", organization_admins_users_path, class: "hover:text-green-200" %>
+          <%= link_to "Roles", organization_admins_roles_path, class: "hover:text-green-200" %>
+          
+          <% if Current.user&.platform_admin? %>
+            <span class="text-green-200">|</span>
+            <%= link_to "Platform Admin", platform_admins_root_path, class: "bg-green-700 px-2 py-1 rounded text-sm hover:bg-green-800" %>
+          <% end %>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <span class="text-sm">Welcome, <%= Current.user&.full_name %></span>
+          <span class="text-xs text-green-200"><%= Current.organization&.name %></span>
+          <%= link_to "Logout", session_path, method: :delete, 
+                      data: { confirm: "Are you sure you want to log out?" },
+                      class: "bg-green-700 px-3 py-1 rounded hover:bg-green-800" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto py-6 px-4">
+      <% if flash.any? %>
+        <div class="mb-4">
+          <% flash.each do |type, message| %>
+            <div class="alert alert-<%= type == 'notice' ? 'success' : 'error' %> bg-<%= type == 'notice' ? 'green' : 'red' %>-100 border border-<%= type == 'notice' ? 'green' : 'red' %>-400 text-<%= type == 'notice' ? 'green' : 'red' %>-700 px-4 py-3 rounded mb-2">
+              <%= message %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="bg-gray-100 text-center p-4 mt-8">
+      <p class="text-gray-600">ERP Template - <%= Current.organization&.name %></p>
+    </footer>
+  </body>
+</html>

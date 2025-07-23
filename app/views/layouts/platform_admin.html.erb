@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Platform Admin - ERP Template</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="platform-admin-layout">
+    <nav class="navbar bg-blue-600 text-white p-4">
+      <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <%= link_to "Platform Admin", platform_admins_root_path, class: "text-xl font-bold" %>
+          <span class="text-blue-200">|</span>
+          <%= link_to "Dashboard", platform_admins_dashboard_path, class: "hover:text-blue-200" %>
+          <%= link_to "Organizations", platform_admins_organizations_path, class: "hover:text-blue-200" %>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <span class="text-sm">Welcome, <%= Current.user&.full_name %></span>
+          <%= link_to "Logout", session_path, method: :delete, 
+                      data: { confirm: "Are you sure you want to log out?" },
+                      class: "bg-blue-700 px-3 py-1 rounded hover:bg-blue-800" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto py-6 px-4">
+      <% if flash.any? %>
+        <div class="mb-4">
+          <% flash.each do |type, message| %>
+            <div class="alert alert-<%= type == 'notice' ? 'success' : 'error' %> bg-<%= type == 'notice' ? 'green' : 'red' %>-100 border border-<%= type == 'notice' ? 'green' : 'red' %>-400 text-<%= type == 'notice' ? 'green' : 'red' %>-700 px-4 py-3 rounded mb-2">
+              <%= message %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="bg-gray-100 text-center p-4 mt-8">
+      <p class="text-gray-600">ERP Template - Platform Administration</p>
+    </footer>
+  </body>
+</html>
