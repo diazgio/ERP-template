@@ -1,4 +1,4 @@
-class OrganizationAdmins::SettingsController < OrganizationAdmins::BaseController
+class Organizations::OrganizationAdmins::SettingsController < Organizations::OrganizationAdmins::BaseController
   def index
     @organization = current_organization
   end
@@ -6,7 +6,7 @@ class OrganizationAdmins::SettingsController < OrganizationAdmins::BaseControlle
   def update
     @organization = current_organization
     if @organization.update(organization_params)
-      redirect_to organization_admins_settings_path, notice: 'Settings were successfully updated.'
+      redirect_to organizations_organization_admins_settings_path, notice: 'Settings were successfully updated.'
     else
       render :index
     end

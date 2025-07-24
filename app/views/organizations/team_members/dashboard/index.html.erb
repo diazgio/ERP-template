@@ -1,0 +1,86 @@
+<div class="space-y-6">
+  <div class="bg-white shadow rounded-lg p-6">
+    <% if @user_location %>
+      <!-- Team Member Dashboard -->
+      <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @user_location.name %> Dashboard</h1>
+      <p class="text-gray-600 mb-6">Welcome to your location dashboard, <%= @current_user.first_name %>!</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-900">Team Members</h3>
+          <p class="text-3xl font-bold text-blue-700"><%= @location_users_count %></p>
+          <p class="text-sm text-gray-500">Including you</p>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-900">Location Status</h3>
+          <p class="text-xl font-bold text-green-600"><%= @user_location.status.capitalize %></p>
+        </div>
+      </div>
+
+      <!-- Location Information -->
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold mb-4">Location Information</h2>
+        <div class="bg-gray-50 rounded-lg p-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p><strong>Address:</strong> <%= @user_location.full_address %></p>
+              <p><strong>Phone:</strong> <%= @user_location.phone %></p>
+            </div>
+            <div>
+              <p><strong>Email:</strong> <%= @user_location.email %></p>
+              <p><strong>Organization:</strong> <%= @organization.name %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+          <div class="space-y-2">
+            <%= link_to "View Team Members", organizations_team_members_team_index_path, 
+                        class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
+            <%= link_to "My Profile", "#", 
+                        class: "block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700" %>
+            <%= link_to "Submit Report", organizations_team_members_reports_path, 
+                        class: "block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+          </div>
+        </div>
+        
+        <div>
+          <h2 class="text-xl font-semibold mb-4">Location Team</h2>
+          <div class="space-y-2">
+            <% if @location_admins.any? %>
+              <div class="border rounded p-3 bg-blue-50">
+                <h4 class="font-medium text-blue-800">Location Administrator</h4>
+                <% @location_admins.each do |admin| %>
+                  <p class="text-sm text-blue-600"><%= admin.full_name %></p>
+                <% end %>
+              </div>
+            <% end %>
+            
+            <% @location_team_members.each do |member| %>
+              <div class="border rounded p-3">
+                <h4 class="font-medium"><%= member.full_name %></h4>
+                <p class="text-sm text-gray-600"><%= member.email_address %></p>
+                <p class="text-xs text-gray-400">
+                  <%= member == @current_user ? "(You)" : "Team Member" %>
+                </p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <!-- No location assigned -->
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome <%= @current_user.first_name %>!</h1>
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+        <h2 class="text-lg font-semibold text-yellow-800 mb-2">No Location Assigned</h2>
+        <p class="text-yellow-700">
+          You haven't been assigned to a location yet. Please contact your organization administrator.
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

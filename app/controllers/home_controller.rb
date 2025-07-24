@@ -14,10 +14,18 @@ class HomeController < ApplicationController
   def redirect_based_on_role
     if Current.user.platform_admin?
       redirect_to platform_admins_root_path
-    elsif Current.user.organization_admin? || Current.user.organization
+    elsif Current.user.organization_admin?
       # Set the current organization context for organization admins
       Current.organization = Current.user.organization if Current.user.organization
-      redirect_to organization_admins_root_path
+      redirect_to organizations_organization_admins_root_path
+    elsif Current.user.roles&.any?(&:team_member?)
+      # Set the current organization context for team members
+      Current.organization = Current.user.organization if Current.user.organization
+      redirect_to organizations_team_members_root_path
+    elsif Current.user.organization
+      # User with organization but no specific role
+      Current.organization = Current.user.organization
+      redirect_to organizations_organization_admins_root_path
     else
       # User without organization - show welcome page
       render :welcome

@@ -11,13 +11,26 @@ Rails.application.routes.draw do
     resources :roles
   end
 
-  # Organization Admin Routes
-  namespace :organization_admins do
-    root 'dashboard#index'
-    get 'dashboard', to: 'dashboard#index'
-    resources :users
-    resources :roles
-    resources :settings, only: [:index, :update]
+  # Organization Routes
+  namespace :organizations do
+    # Organization Admin Routes
+    namespace :organization_admins do
+      root 'dashboard#index'
+      get 'dashboard', to: 'dashboard#index'
+      resources :users
+      resources :roles
+      resources :settings, only: [:index, :update]
+    end
+
+    # Team Member Routes
+    namespace :team_members do
+      root 'dashboard#index'
+      get 'dashboard', to: 'dashboard#index'
+      resources :team, only: [:index, :show]
+      resources :tasks, only: [:index, :show, :update]
+      resources :reports, only: [:index, :new, :create, :show]
+      resources :schedules, only: [:index, :show]
+    end
   end
 
 

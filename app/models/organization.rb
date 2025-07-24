@@ -4,6 +4,7 @@ class Organization < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :roles, dependent: :destroy
   has_many :user_roles, dependent: :destroy
+  has_many :locations, dependent: :destroy
   
   validates :name, presence: true, length: { minimum: 2, maximum: 100 }
   validates :domain, presence: true, uniqueness: true, format: { 

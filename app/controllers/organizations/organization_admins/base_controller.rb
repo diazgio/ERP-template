@@ -1,7 +1,7 @@
-class OrganizationAdmins::BaseController < ApplicationController
+class Organizations::OrganizationAdmins::BaseController < ApplicationController
   before_action :ensure_organization_admin
   before_action :set_current_organization
-  layout 'organization_admin'
+  layout 'organization'
 
   private
 

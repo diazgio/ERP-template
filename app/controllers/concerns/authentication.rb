@@ -40,8 +40,12 @@ module Authentication
       # Redirect based on user role
       if Current.user&.platform_admin?
         platform_admins_root_url
-      elsif Current.user&.organization_admin? || Current.user&.organization
-        organization_admins_root_url
+      elsif Current.user&.organization_admin?
+        organizations_organization_admins_root_url
+      elsif Current.user&.roles&.any?(&:team_member?)
+        organizations_team_members_root_url
+      elsif Current.user&.organization
+        organizations_organization_admins_root_url
       else
         root_url
       end

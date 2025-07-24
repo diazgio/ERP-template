@@ -1,4 +1,4 @@
-class OrganizationAdmins::UsersController < OrganizationAdmins::BaseController
+class Organizations::OrganizationAdmins::UsersController < Organizations::OrganizationAdmins::BaseController
   def index
     @organization = current_organization
     @users = @organization.users.order(created_at: :desc)
@@ -16,7 +16,7 @@ class OrganizationAdmins::UsersController < OrganizationAdmins::BaseController
   def create
     @user = current_organization.users.build(user_params)
     if @user.save
-      redirect_to organization_admins_user_path(@user), notice: 'User was successfully created.'
+      redirect_to organizations_organization_admins_user_path(@user), notice: 'User was successfully created.'
     else
       render :new
     end

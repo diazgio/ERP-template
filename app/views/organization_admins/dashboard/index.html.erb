@@ -1,17 +1,40 @@
 <div class="space-y-6">
   <div class="bg-white shadow rounded-lg p-6">
+    <!-- Organization Admin Dashboard -->
     <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @organization.name %> Dashboard</h1>
     <p class="text-gray-600 mb-6"><%= @organization.description if @organization.description.present? %></p>
     
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
       <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900">Organization Users</h3>
+        <h3 class="text-lg font-semibold text-gray-900">Total Users</h3>
         <p class="text-3xl font-bold text-blue-700"><%= @users_count %></p>
       </div>
       
       <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900">Available Roles</h3>
+        <h3 class="text-lg font-semibold text-gray-900">Locations</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @locations_count %></p>
+      </div>
+      
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Active Roles</h3>
         <p class="text-3xl font-bold text-blue-700"><%= @roles_count %></p>
+      </div>
+    </div>
+
+    <!-- Locations Overview for Organization Admin -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-4">Locations Overview</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <% @locations.each do |location| %>
+          <div class="border rounded-lg p-4 bg-gray-50">
+            <h3 class="font-semibold text-gray-900"><%= location.name %></h3>
+            <p class="text-sm text-gray-600"><%= location.city %>, <%= location.state %></p>
+            <div class="mt-2 flex space-x-4 text-sm">
+              <span class="text-blue-600">Team Members: <%= location.team_members.count %></span>
+              <span class="text-green-600">Admins: <%= location.location_admins.count %></span>
+            </div>
+          </div>
+        <% end %>
       </div>
     </div>
 
@@ -20,6 +43,8 @@
         <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
         <div class="space-y-2">
           <%= link_to "Manage Users", organization_admins_users_path, 
+                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
+          <%= link_to "Manage Locations", "#", 
                       class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
           <%= link_to "Organization Settings", organization_admins_settings_path, 
                       class: "block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700" %>
@@ -41,6 +66,7 @@
     </div>
   </div>
 
+  <!-- Organization Information - Only for Organization Admin -->
   <div class="bg-white shadow rounded-lg p-6">
     <h2 class="text-xl font-semibold mb-4">Organization Information</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -58,4 +84,5 @@
       </div>
     </div>
   </div>
+</div>
 </div>

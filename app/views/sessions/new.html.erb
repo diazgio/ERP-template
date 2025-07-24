@@ -11,12 +11,49 @@
 
   <% if Rails.env.development? %>
     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 my-4">
-      <h3 class="font-medium text-gray-900 mb-2">Development Credentials</h3>
-      <div class="text-sm text-gray-700 space-y-1">
-        <p><strong>Platform Admin:</strong> admin@platform.com</p>
-        <p><strong>Organization Admin:</strong> admin@example.com</p>
-        <p><strong>Organization User:</strong> user@example.com</p>
-        <p class="text-xs mt-1">Password for all: <code class="bg-gray-100 px-1 rounded">password</code></p>
+      <h3 class="font-medium text-gray-900 mb-3">Development Credentials</h3>
+      <div class="text-sm text-gray-700 space-y-3">
+        
+        <!-- Platform Admin -->
+        <div class="border-b border-gray-200 pb-2">
+          <p class="font-semibold text-blue-700">🌐 Platform Admin (Global Access)</p>
+          <p><strong>Email:</strong> admin@platform.com</p>
+        </div>
+
+        <!-- Tech Solutions Inc -->
+        <div class="border-b border-gray-200 pb-2">
+          <p class="font-semibold text-green-700">🏢 Tech Solutions Inc</p>
+          <div class="ml-2 space-y-1">
+            <p><strong>Organization Admin:</strong> admin@techsolutions.com</p>
+            <p><strong>Team Members:</strong></p>
+            <div class="ml-4 text-xs space-y-0.5">
+              <p>• user1@techsolutions.com (Main Office)</p>
+              <p>• user2@techsolutions.com (Main Office)</p>
+              <p>• user3@techsolutions.com (Branch Office)</p>
+              <p>• user4@techsolutions.com (Branch Office)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Healthcare Partners -->
+        <div class="border-b border-gray-200 pb-2">
+          <p class="font-semibold text-purple-700">🏥 Healthcare Partners</p>
+          <div class="ml-2 space-y-1">
+            <p><strong>Organization Admin:</strong> admin@healthpartners.com</p>
+            <p><strong>Team Members:</strong></p>
+            <div class="ml-4 text-xs space-y-0.5">
+              <p>• user1@healthpartners.com (Main Office)</p>
+              <p>• user2@healthpartners.com (Main Office)</p>
+              <p>• user3@healthpartners.com (Branch Office)</p>
+              <p>• user4@healthpartners.com (Branch Office)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <p class="text-xs font-medium">Password for all accounts: <code class="bg-gray-200 px-2 py-1 rounded text-gray-800">password</code></p>
+          <p class="text-xs text-gray-500 mt-1">💡 Each organization has 2 locations with 2 team members each</p>
+        </div>
       </div>
     </div>
   <% end %>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= Current.organization&.name || "Organization" %> - ERP Template</title>
+    <title><%= Current.user&.locations&.first&.name || "Team Member" %> - ERP Template</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -10,8 +10,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="organization-admin-layout flex">
-    <%= render "shared/organization_header" %>
+  <body class="team-member-layout flex">
+    <%= render "shared/team_member_header" %>
     <main class="container py-6 px-4">
       <% if flash.any? %>
         <div class="mb-4">

@@ -1,5 +1,5 @@
 class Role < ApplicationRecord
-  ROLE_TYPES = %w[platform_admin organization_admin].freeze
+  ROLE_TYPES = %w[platform_admin organization_admin team_member].freeze
   
   belongs_to :organization, optional: true
   has_many :user_roles, dependent: :destroy
@@ -11,6 +11,7 @@ class Role < ApplicationRecord
   
   scope :platform_roles, -> { where(role_type: 'platform_admin') }
   scope :organization_roles, -> { where(role_type: 'organization_admin') }
+  scope :team_member_roles, -> { where(role_type: 'team_member') }
   scope :default_roles, -> { where(is_default: true) }
   
   def to_s
@@ -23,6 +24,10 @@ class Role < ApplicationRecord
   
   def organization_admin?
     role_type == 'organization_admin'
+  end
+  
+  def team_member?
+    role_type == 'team_member'
   end
   
   def has_permission?(permission)

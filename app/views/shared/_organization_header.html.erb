@@ -1,11 +1,30 @@
 <aside class="w-64 h-screen bg-gray-900 text-white flex flex-col">
   <div class="p-6 border-b border-gray-800">
-    <%= link_to Current.organization&.name || "Organization", organization_admins_root_path, class: "text-2xl font-bold" %>
+    <% if Current.user&.organization_admin? %>
+      <%= link_to Current.organization&.name || "Organization", organizations_organization_admins_root_path, class: "text-2xl font-bold" %>
+    <% elsif Current.user&.roles&.any?(&:team_member?) %>
+      <%= link_to Current.user&.primary_location&.name || "Team Member", organizations_team_members_root_path, class: "text-2xl font-bold" %>
+    <% else %>
+      <%= link_to Current.organization&.name || "Organization", "#", class: "text-2xl font-bold" %>
+    <% end %>
     <div class="text-xs text-gray-400 mt-1"><%= Current.organization&.name %></div>
   </div>
   <nav class="flex-1 px-6 py-4 space-y-2">
-    <%= link_to "Dashboard", organization_admins_dashboard_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
-    <%= link_to "Team Members", organization_admins_users_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+    <% if Current.user&.organization_admin? %>
+      <!-- Organization Admin Navigation -->
+      <%= link_to "Dashboard", organizations_organization_admins_dashboard_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Team Members", organizations_organization_admins_users_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Locations", "#", class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Settings", organizations_organization_admins_settings_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+    <% elsif Current.user&.roles&.any?(&:team_member?) %>
+      <!-- Team Member Navigation -->
+      <%= link_to "Dashboard", organizations_team_members_dashboard_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "My Team", organizations_team_members_team_index_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Tasks", organizations_team_members_tasks_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Reports", organizations_team_members_reports_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+      <%= link_to "Schedule", organizations_team_members_schedules_path, class: "block py-2 px-4 rounded hover:text-blue-300" %>
+    <% end %>
+    
     <% if Current.user&.platform_admin? %>
       <%= link_to "Platform Admin", platform_admins_root_path, class: "block py-2 px-4 rounded bg-blue-700 text-sm hover:bg-blue-800 mt-2" %>
     <% end %>
