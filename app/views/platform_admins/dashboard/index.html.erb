@@ -3,19 +3,19 @@
     <h1 class="text-3xl font-bold text-gray-900 mb-6">Platform Administration Dashboard</h1>
     
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-      <div class="bg-blue-50 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-blue-900">Total Organizations</h3>
-        <p class="text-3xl font-bold text-blue-600"><%= @organizations_count %></p>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Total Organizations</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @organizations_count %></p>
       </div>
       
-      <div class="bg-green-50 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-green-900">Active Organizations</h3>
-        <p class="text-3xl font-bold text-green-600"><%= @active_organizations %></p>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Active Organizations</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @active_organizations %></p>
       </div>
       
-      <div class="bg-purple-50 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-purple-900">Total Users</h3>
-        <p class="text-3xl font-bold text-purple-600"><%= @users_count %></p>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Total Users</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @users_count %></p>
       </div>
     </div>
 
@@ -24,11 +24,11 @@
         <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
         <div class="space-y-2">
           <%= link_to "Manage Organizations", platform_admins_organizations_path, 
-                      class: "block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
           <%= link_to "Manage Users", platform_admins_users_path, 
-                      class: "block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
           <%= link_to "Manage Roles", platform_admins_roles_path, 
-                      class: "block bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700" %>
+                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
         </div>
       </div>
       

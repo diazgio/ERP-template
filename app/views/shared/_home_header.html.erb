@@ -1,0 +1,19 @@
+<% unless controller_name == 'sessions' %>
+  <header class="flex items-center justify-between px-8 py-6 bg-gray-900 border-b border-gray-800">
+    <!-- Logo -->
+    <div class="text-2xl font-bold text-white">
+      ERP-Template
+    </div>
+    <!-- Navigation Links -->
+    <nav class="flex-1 flex justify-center">
+      <a href="/" class="mx-6 text-white text-lg hover:text-blue-300 no-underline">Home</a>
+      <a href="/workflow" class="mx-6 text-white text-lg hover:text-blue-300 no-underline">Work Flow</a>
+      <a href="/information" class="mx-6 text-white text-lg hover:text-blue-300 no-underline">Information</a>
+    </nav>
+    <!-- Contact Us and Login -->
+    <div class="flex gap-3">
+      <%= link_to 'Contact us', "#", class: 'px-5 py-2 bg-blue-700 text-white rounded hover:bg-blue-800 no-underline font-medium' %>
+      <%= link_to 'Login', new_session_path, class: 'px-5 py-2 bg-blue-700 text-white rounded hover:bg-blue-800 no-underline font-medium' %>
+    </div>
+  </header>
+<% end %>

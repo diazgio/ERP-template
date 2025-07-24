@@ -4,8 +4,8 @@ class HomeController < ApplicationController
   def index
     if Current.user
       redirect_based_on_role
-    else
-      redirect_to new_session_path
+    # else
+      # redirect_to new_session_path
     end
   end
 

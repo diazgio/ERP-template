@@ -10,13 +10,13 @@
   <h1 class="font-bold text-4xl">Sign in</h1>
 
   <% if Rails.env.development? %>
-    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 my-4">
-      <h3 class="font-medium text-blue-800 mb-2">Development Credentials</h3>
-      <div class="text-sm text-blue-700 space-y-1">
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 my-4">
+      <h3 class="font-medium text-gray-900 mb-2">Development Credentials</h3>
+      <div class="text-sm text-gray-700 space-y-1">
         <p><strong>Platform Admin:</strong> admin@platform.com</p>
         <p><strong>Organization Admin:</strong> admin@example.com</p>
         <p><strong>Organization User:</strong> user@example.com</p>
-        <p class="text-xs mt-1">Password for all: <code class="bg-blue-100 px-1 rounded">password</code></p>
+        <p class="text-xs mt-1">Password for all: <code class="bg-gray-100 px-1 rounded">password</code></p>
       </div>
     </div>
   <% end %>
@@ -32,11 +32,15 @@
 
     <div class="col-span-6 sm:flex sm:items-center sm:gap-4">
       <div class="inline">
-        <%= form.submit "Sign in", class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+        <%= form.submit "Sign in", class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white inline-block font-medium cursor-pointer" %>
       </div>
 
       <div class="mt-4 text-sm text-gray-500 sm:mt-0">
         <%= link_to "Forgot password?", new_password_path, class: "text-gray-700 underline hover:no-underline" %>
+      </div>
+
+      <div class="mt-4 text-sm text-gray-500 sm:mt-0">
+        <%= link_to "Home", root_path, class: "text-gray-700 underline hover:no-underline" %>
       </div>
     </div>
   <% end %>

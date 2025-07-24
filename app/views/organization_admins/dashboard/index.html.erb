@@ -4,14 +4,14 @@
     <p class="text-gray-600 mb-6"><%= @organization.description if @organization.description.present? %></p>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-      <div class="bg-green-50 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-green-900">Organization Users</h3>
-        <p class="text-3xl font-bold text-green-600"><%= @users_count %></p>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Organization Users</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @users_count %></p>
       </div>
       
-      <div class="bg-blue-50 p-6 rounded-lg">
-        <h3 class="text-lg font-semibold text-blue-900">Available Roles</h3>
-        <p class="text-3xl font-bold text-blue-600"><%= @roles_count %></p>
+      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900">Available Roles</h3>
+        <p class="text-3xl font-bold text-blue-700"><%= @roles_count %></p>
       </div>
     </div>
 
@@ -20,9 +20,7 @@
         <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
         <div class="space-y-2">
           <%= link_to "Manage Users", organization_admins_users_path, 
-                      class: "block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
-          <%= link_to "Manage Roles", organization_admins_roles_path, 
-                      class: "block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
           <%= link_to "Organization Settings", organization_admins_settings_path, 
                       class: "block bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700" %>
         </div>
