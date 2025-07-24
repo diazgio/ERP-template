@@ -1,0 +1,105 @@
+<div class="space-y-6">
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="mb-6">
+      <nav class="text-sm text-gray-500 mb-2">
+        <%= link_to "Locations", organizations_organization_admins_locations_path, class: "hover:text-gray-700" %> 
+        > New Location
+      </nav>
+      <h1 class="text-3xl font-bold text-gray-900">Create New Location</h1>
+      <p class="text-gray-600 mt-1">Add a new location to <%= @organization.name %></p>
+    </div>
+
+    <%= form_with model: [:organizations, :organization_admins, @location], local: true, class: "space-y-6" do |form| %>
+      <% if @location.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 class="text-sm font-medium text-red-800">Please fix the following errors:</h3>
+          <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+            <% @location.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Basic Information -->
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-gray-900">Basic Information</h2>
+          
+          <div>
+            <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "Location name" %>
+          </div>
+
+          <div>
+            <%= form.label :description, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.text_area :description, rows: 3, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "Brief description of this location" %>
+          </div>
+
+          <div>
+            <%= form.label :status, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.select :status, 
+                options_for_select([
+                  ['Active', 'active'],
+                  ['Inactive', 'inactive']
+                ], @location.status),
+                { prompt: "Select status" },
+                { class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
+          </div>
+        </div>
+
+        <!-- Address Information -->
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-gray-900">Address Information</h2>
+          
+          <div>
+            <%= form.label :address, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.text_field :address, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "Street address" %>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <%= form.label :city, class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :city, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "City" %>
+            </div>
+            
+            <div>
+              <%= form.label :state, class: "block text-sm font-medium text-gray-700" %>
+              <%= form.text_field :state, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "State" %>
+            </div>
+          </div>
+
+          <div>
+            <%= form.label :zip_code, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.text_field :zip_code, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "ZIP code" %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="border-t pt-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Contact Information</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= form.label :phone, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.telephone_field :phone, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "(555) 123-4567" %>
+          </div>
+
+          <div>
+            <%= form.label :email, class: "block text-sm font-medium text-gray-700" %>
+            <%= form.email_field :email, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500", placeholder: "location@company.com" %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="border-t pt-6 flex justify-end space-x-3">
+        <%= link_to "Cancel", organizations_organization_admins_locations_path, 
+                    class: "bg-gray-300 text-gray-700 px-6 py-2 rounded hover:bg-gray-400 transition-colors" %>
+        <%= form.submit "Create Location", 
+                        class: "bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>

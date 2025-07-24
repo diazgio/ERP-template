@@ -30,4 +30,16 @@ class Organization < ApplicationRecord
   def organization_admin_roles
     roles.where(role_type: 'organization_admin')
   end
+  
+  def organization_admins
+    users.joins(:user_roles, :roles)
+         .where(roles: { role_type: 'organization_admin' })
+         .distinct
+  end
+  
+  def team_members
+    users.joins(:user_roles, :roles)
+         .where(roles: { role_type: 'team_member' })
+         .distinct
+  end
 end

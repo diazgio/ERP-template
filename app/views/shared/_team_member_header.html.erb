@@ -11,38 +11,75 @@
   
   <nav class="flex-1 px-6 py-4 space-y-2">
     <!-- Team Member Navigation -->
-    <%= link_to "Dashboard", organizations_team_members_dashboard_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors" %>
-    <%= link_to "My Team", organizations_team_members_team_index_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors" %>
-    <%= link_to "Tasks", organizations_team_members_tasks_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors" %>
-    <%= link_to "Reports", organizations_team_members_reports_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors" %>
-    <%= link_to "Schedule", organizations_team_members_schedules_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors" %>
+    <%= link_to organizations_team_members_dashboard_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors flex items-center" do %>
+      <%= lucide_icon('layout-dashboard', width: 18, height: 18, 'stroke-width' => 2) %>
+      <span class="ml-3">Dashboard</span>
+    <% end %>
+    <%= link_to organizations_team_members_team_index_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors flex items-center" do %>
+      <%= lucide_icon('users', width: 18, height: 18, 'stroke-width' => 2) %>
+      <span class="ml-3">My Team</span>
+    <% end %>
+    <%= link_to organizations_team_members_tasks_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors flex items-center" do %>
+      <%= lucide_icon('clipboard-list', width: 18, height: 18, 'stroke-width' => 2) %>
+      <span class="ml-3">Tasks</span>
+    <% end %>
+    <%= link_to organizations_team_members_reports_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors flex items-center" do %>
+      <%= lucide_icon('file-text', width: 18, height: 18, 'stroke-width' => 2) %>
+      <span class="ml-3">Reports</span>
+    <% end %>
+    <%= link_to organizations_team_members_schedules_path, class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors flex items-center" do %>
+      <%= lucide_icon('calendar', width: 18, height: 18, 'stroke-width' => 2) %>
+      <span class="ml-3">Schedule</span>
+    <% end %>
     
     <div class="border-t border-gray-700 pt-4 mt-4">
-      <%= link_to "My Profile", "#", class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors text-sm" %>
-      <%= link_to "Location Info", "#", class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors text-sm" %>
+      <%= link_to "#", class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors text-sm flex items-center" do %>
+        <%= lucide_icon('user-circle', width: 16, height: 16, 'stroke-width' => 2) %>
+        <span class="ml-2">My Profile</span>
+      <% end %>
+      <%= link_to "#", class: "block py-2 px-4 rounded hover:text-blue-300 transition-colors text-sm flex items-center" do %>
+        <%= lucide_icon('map-pin', width: 16, height: 16, 'stroke-width' => 2) %>
+        <span class="ml-2">Location Info</span>
+      <% end %>
     </div>
     
     <% if Current.user&.organization_admin? %>
       <div class="border-t border-gray-700 pt-4 mt-4">
-        <%= link_to "Organization Admin", organizations_organization_admins_root_path, class: "block py-2 px-4 rounded bg-blue-700 text-sm hover:bg-blue-800 transition-colors" %>
+        <%= link_to organizations_organization_admins_root_path, class: "block py-2 px-4 rounded bg-blue-700 text-sm hover:bg-blue-800 transition-colors flex items-center" do %>
+          <%= lucide_icon('settings', width: 16, height: 16, 'stroke-width' => 2) %>
+          <span class="ml-2">Organization Admin</span>
+        <% end %>
       </div>
     <% end %>
     
     <% if Current.user&.platform_admin? %>
-      <%= link_to "Platform Admin", platform_admins_root_path, class: "block py-2 px-4 rounded bg-purple-700 text-sm hover:bg-purple-800 mt-2 transition-colors" %>
+      <%= link_to platform_admins_root_path, class: "block py-2 px-4 rounded bg-purple-700 text-sm hover:bg-purple-800 mt-2 transition-colors flex items-center" do %>
+        <%= lucide_icon('shield-check', width: 16, height: 16, 'stroke-width' => 2) %>
+        <span class="ml-2">Platform Admin</span>
+      <% end %>
     <% end %>
   </nav>
   
   <div class="mt-auto p-6 border-t border-gray-800 flex flex-col space-y-2">
-    <div class="text-xs text-gray-500">
-      <div>Role: Team Member</div>
+    <div class="text-xs text-gray-500 flex items-center">
+      <%= lucide_icon('badge', width: 14, height: 14, 'stroke-width' => 2) %>
+      <span class="ml-1">Role: Team Member</span>
       <% if Current.user&.user_locations&.where(role: 'location_admin')&.any? %>
-        <div class="text-yellow-400">+ Location Admin</div>
+        <div class="text-yellow-400 flex items-center ml-2">
+          <%= lucide_icon('star', width: 12, height: 12, 'stroke-width' => 2) %>
+          <span class="ml-1">+ Location Admin</span>
+        </div>
       <% end %>
     </div>
-    <span class="text-sm text-gray-400">Welcome, <%= Current.user&.first_name %></span>
-    <%= link_to "Logout", session_path, method: :delete, 
+    <div class="text-sm text-gray-400 flex items-center">
+      <%= lucide_icon('user', width: 14, height: 14, 'stroke-width' => 2) %>
+      <span class="ml-1">Welcome, <%= Current.user&.first_name %></span>
+    </div>
+    <%= link_to session_path, method: :delete, 
                 data: { confirm: "Are you sure you want to log out?" },
-                class: "block bg-blue-700 px-3 py-1 rounded hover:bg-blue-800 text-center transition-colors" %>
+                class: "block bg-blue-700 px-3 py-1 rounded hover:bg-blue-800 text-center transition-colors flex items-center justify-center" do %>
+      <%= lucide_icon('log-out', width: 14, height: 14, 'stroke-width' => 2) %>
+      <span class="ml-1">Logout</span>
+    <% end %>
   </div>
 </aside>

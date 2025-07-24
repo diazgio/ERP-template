@@ -18,6 +18,7 @@ Rails.application.routes.draw do
       root 'dashboard#index'
       get 'dashboard', to: 'dashboard#index'
       resources :users
+      resources :locations
       resources :roles
       resources :settings, only: [:index, :update]
     end

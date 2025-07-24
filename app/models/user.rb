@@ -29,6 +29,10 @@ class User < ApplicationRecord
     roles.any?(&:organization_admin?)
   end
   
+  def team_member?
+    roles.any?(&:team_member?)
+  end
+  
   def has_role?(role_name, organization = nil)
     if organization
       roles.where(name: role_name, organization: organization).exists?

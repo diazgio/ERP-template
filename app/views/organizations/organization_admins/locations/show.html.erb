@@ -1,0 +1,265 @@
+<div class="space-y-6">
+  <!-- Header Section -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <nav class="text-sm text-gray-500 mb-2 flex items-center">
+          <%= link_to organizations_organization_admins_locations_path, class: "hover:text-gray-700 flex items-center" do %>
+            <%= lucide_icon('map-pin', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+            Locations
+          <% end %>
+          <%= lucide_icon('chevron-right', width: 14, height: 14, 'stroke-width' => 2, class: 'mx-2') %>
+          <%= @location.name %>
+        </nav>
+        <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+          <%= lucide_icon('building-2', width: 32, height: 32, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+          <%= @location.name %>
+        </h1>
+        <p class="text-gray-600 mt-1 flex items-center ml-11">
+          <%= lucide_icon('map', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          <%= @location.city %>, <%= @location.state %>
+        </p>
+      </div>
+      <div class="flex space-x-3">
+        <%= link_to edit_organizations_organization_admins_location_path(@location), 
+                    class: "bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors flex items-center" do %>
+          <%= lucide_icon('edit', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Edit Location
+        <% end %>
+        <%= link_to organizations_organization_admins_location_path(@location), 
+                    method: :delete,
+                    data: { confirm: "Are you sure? This action cannot be undone." },
+                    class: "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors flex items-center" do %>
+          <%= lucide_icon('trash-2', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Delete Location
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Status and Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h3 class="text-sm font-medium text-gray-500 flex items-center">
+          <%= lucide_icon('activity', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Status
+        </h3>
+        <span class="font-semibold px-2 py-1 rounded text-sm flex items-center mt-2 <%= @location.active? ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+          <%= lucide_icon(@location.active? ? 'check-circle' : 'x-circle', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+          <%= @location.status.capitalize %>
+        </span>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h3 class="text-sm font-medium text-gray-500 flex items-center">
+          <%= lucide_icon('users', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Total Users
+        </h3>
+        <p class="text-2xl font-bold text-gray-900"><%= @location_users.count %></p>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h3 class="text-sm font-medium text-gray-500 flex items-center">
+          <%= lucide_icon('user', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Team Members
+        </h3>
+        <p class="text-2xl font-bold text-blue-600"><%= @team_members.count %></p>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h3 class="text-sm font-medium text-gray-500 flex items-center">
+          <%= lucide_icon('shield', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Location Admins
+        </h3>
+        <p class="text-2xl font-bold text-green-600"><%= @location_admins.count %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Details -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4 flex items-center">
+      <%= lucide_icon('info', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+      Location Information
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('map', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+            Address
+          </h3>
+          <p class="text-gray-900 ml-6"><%= @location.full_address %></p>
+        </div>
+        
+        <% if @location.phone.present? %>
+          <div>
+            <h3 class="text-sm font-medium text-gray-500 flex items-center">
+              <%= lucide_icon('phone', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+              Phone
+            </h3>
+            <p class="text-gray-900 ml-6"><%= @location.phone %></p>
+          </div>
+        <% end %>
+        
+        <% if @location.email.present? %>
+          <div>
+            <h3 class="text-sm font-medium text-gray-500 flex items-center">
+              <%= lucide_icon('mail', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+              Email
+            </h3>
+            <p class="text-gray-900 ml-6"><%= @location.email %></p>
+          </div>
+        <% end %>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('calendar', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+            Created
+          </h3>
+          <p class="text-gray-900 ml-6"><%= @location.created_at.strftime("%B %d, %Y") %></p>
+        </div>
+        
+        <% if @location.description.present? %>
+          <div>
+            <h3 class="text-sm font-medium text-gray-500 flex items-center">
+              <%= lucide_icon('file-text', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+              Description
+            </h3>
+            <p class="text-gray-900 ml-6"><%= @location.description %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Members Section -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4 flex items-center">
+      <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+      Team Members
+    </h2>
+    
+    <% if @location_admins.any? %>
+      <div class="mb-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center">
+          <%= lucide_icon('shield', width: 18, height: 18, 'stroke-width' => 2, class: 'text-green-600 mr-2') %>
+          Location Administrators
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <% @location_admins.each do |admin| %>
+            <div class="border rounded-lg p-4 bg-green-50 border-green-200">
+              <h4 class="font-semibold text-green-800 flex items-center">
+                <%= lucide_icon('user-check', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+                <%= admin.full_name %>
+              </h4>
+              <p class="text-sm text-green-600 flex items-center ml-6">
+                <%= lucide_icon('mail', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+                <%= admin.email_address %>
+              </p>
+              <p class="text-xs text-green-500 mt-1 flex items-center ml-6">
+                <%= lucide_icon('badge', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                Location Administrator
+              </p>
+              <% assignment = admin.user_locations.find_by(location: @location) %>
+              <% if assignment %>
+                <p class="text-xs text-gray-500 mt-1 flex items-center ml-6">
+                  <%= lucide_icon('calendar', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                  Assigned: <%= assignment.assigned_at.strftime("%m/%d/%Y") %>
+                </p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @team_members.any? %>
+      <div>
+        <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center">
+          <%= lucide_icon('user', width: 18, height: 18, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          Team Members
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <% @team_members.each do |member| %>
+            <div class="border rounded-lg p-4 bg-blue-50 border-blue-200">
+              <h4 class="font-semibold text-blue-800 flex items-center">
+                <%= lucide_icon('user', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+                <%= member.full_name %>
+              </h4>
+              <p class="text-sm text-blue-600 flex items-center ml-6">
+                <%= lucide_icon('mail', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+                <%= member.email_address %>
+              </p>
+              <p class="text-xs text-blue-500 mt-1 flex items-center ml-6">
+                <%= lucide_icon('badge', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                Team Member
+              </p>
+              <% assignment = member.user_locations.find_by(location: @location) %>
+              <% if assignment %>
+                <p class="text-xs text-gray-500 mt-1 flex items-center ml-6">
+                  <%= lucide_icon('calendar', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                  Assigned: <%= assignment.assigned_at.strftime("%m/%d/%Y") %>
+                </p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @location_users.empty? %>
+      <div class="text-center py-8">
+        <div class="mx-auto h-12 w-12 text-gray-400 flex items-center justify-center mb-3">
+          <%= lucide_icon('users', width: 48, height: 48, 'stroke-width' => 1.5) %>
+        </div>
+        <p class="text-gray-500">No users assigned to this location yet.</p>
+        <%= link_to organizations_organization_admins_users_path, 
+                    class: "mt-2 inline-block text-blue-600 hover:text-blue-800 flex items-center justify-center" do %>
+          <%= lucide_icon('user-plus', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-1') %>
+          Assign Users
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4 flex items-center">
+      <%= lucide_icon('activity', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+      Recent User Assignments
+    </h2>
+    
+    <% if @recent_assignments.any? %>
+      <div class="space-y-3">
+        <% @recent_assignments.each do |assignment| %>
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+            <div class="flex items-center">
+              <%= lucide_icon('user-plus', width: 16, height: 16, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+              <div>
+                <p class="font-medium text-gray-900"><%= assignment.user.full_name %></p>
+                <p class="text-sm text-gray-600 flex items-center">
+                  <%= lucide_icon('badge', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                  Assigned as <%= assignment.role.humanize %>
+                </p>
+              </div>
+            </div>
+            <div class="text-sm text-gray-500 flex items-center">
+              <%= lucide_icon('clock', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+              <%= time_ago_in_words(assignment.assigned_at) %> ago
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-4">
+        <div class="mx-auto h-8 w-8 text-gray-400 flex items-center justify-center mb-2">
+          <%= lucide_icon('clock', width: 32, height: 32, 'stroke-width' => 1.5) %>
+        </div>
+        <p class="text-gray-500">No recent assignments.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

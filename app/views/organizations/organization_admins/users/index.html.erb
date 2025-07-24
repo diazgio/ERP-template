@@ -1,0 +1,223 @@
+<div class="space-y-6">
+  <!-- Header Section -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+          <%= lucide_icon('users', width: 32, height: 32, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+          User Management
+        </h1>
+        <p class="text-gray-600 mt-1">Manage all users in <%= @organization.name %></p>
+      </div>
+      <%= link_to new_organizations_organization_admins_user_path, 
+                  class: "bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 transition-colors flex items-center" do %>
+        <%= lucide_icon('user-plus', width: 16, height: 16, 'stroke-width' => 2) %>
+        <span class="ml-2">Add New User</span>
+      <% end %>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-900">Total Users</h3>
+        </div>
+        <p class="text-3xl font-bold text-blue-700"><%= @users.count %></p>
+      </div>
+      
+      <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('shield', width: 20, height: 20, 'stroke-width' => 2, class: 'text-green-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-green-900">Organization Admins</h3>
+        </div>
+        <p class="text-3xl font-bold text-green-700"><%= @organization.organization_admins.count %></p>
+      </div>
+      
+      <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('user', width: 20, height: 20, 'stroke-width' => 2, class: 'text-purple-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-purple-900">Team Members</h3>
+        </div>
+        <p class="text-3xl font-bold text-purple-700"><%= @organization.team_members.count %></p>
+      </div>
+      
+      <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('map-pin', width: 20, height: 20, 'stroke-width' => 2, class: 'text-yellow-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-yellow-900">Locations</h3>
+        </div>
+        <p class="text-3xl font-bold text-yellow-700"><%= @organization.locations.count %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4 flex items-center">
+      <%= lucide_icon('list', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+      All Users
+    </h2>
+    
+    <% if @users.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('user', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  User
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('mail', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Email
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('shield', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Role
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('map-pin', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Primary Location
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('calendar', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Joined
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('activity', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Status
+                </div>
+              </th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div class="flex items-center">
+                  <%= lucide_icon('settings', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                  Actions
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @users.each do |user| %>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+                      <%= lucide_icon('user', width: 20, height: 20, 'stroke-width' => 2, class: 'text-white') %>
+                    </div>
+                    <div class="ml-4">
+                      <%= link_to organizations_organization_admins_user_path(user), 
+                                  class: "text-sm font-medium text-gray-900 hover:text-blue-600" do %>
+                        <%= user.full_name %>
+                      <% end %>
+                      <p class="text-sm text-gray-500"><%= user.first_name %></p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <%= lucide_icon('mail', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 mr-2') %>
+                    <span class="text-sm text-gray-900"><%= user.email_address %></span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <% if user.organization_admin? %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                      <%= lucide_icon('shield', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                      Organization Admin
+                    </span>
+                  <% elsif user.team_member? %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      <%= lucide_icon('user', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                      Team Member
+                    </span>
+                  <% elsif user.platform_admin? %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                      <%= lucide_icon('crown', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                      Platform Admin
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                      <%= lucide_icon('minus-circle', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                      No Role
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <% if user.primary_location %>
+                    <div class="flex items-center">
+                      <%= lucide_icon('map-pin', width: 14, height: 14, 'stroke-width' => 2, class: 'text-gray-400 mr-2') %>
+                      <span class="text-sm text-gray-900"><%= user.primary_location.name %></span>
+                    </div>
+                  <% else %>
+                    <span class="text-sm text-gray-400 flex items-center">
+                      <%= lucide_icon('minus', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+                      No location assigned
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <%= lucide_icon('calendar', width: 14, height: 14, 'stroke-width' => 2, class: 'text-gray-400 mr-2') %>
+                    <span class="text-sm text-gray-900"><%= user.created_at.strftime("%b %d, %Y") %></span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <%= lucide_icon('check-circle', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+                    Active
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex space-x-2">
+                    <%= link_to organizations_organization_admins_user_path(user), 
+                                class: "text-blue-600 hover:text-blue-900 flex items-center" do %>
+                      <%= lucide_icon('eye', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+                      View
+                    <% end %>
+                    <%= link_to edit_organizations_organization_admins_user_path(user), 
+                                class: "text-gray-600 hover:text-gray-900 flex items-center" do %>
+                      <%= lucide_icon('edit', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+                      Edit
+                    <% end %>
+                    <%= link_to organizations_organization_admins_user_path(user), 
+                                method: :delete,
+                                data: { confirm: "Are you sure you want to delete this user?" },
+                                class: "text-red-600 hover:text-red-900 flex items-center" do %>
+                      <%= lucide_icon('trash-2', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+                      Delete
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <div class="mx-auto h-12 w-12 text-gray-400 flex items-center justify-center mb-3">
+          <%= lucide_icon('users', width: 48, height: 48, 'stroke-width' => 1.5) %>
+        </div>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No users</h3>
+        <p class="mt-1 text-sm text-gray-500">Get started by adding a new user to your organization.</p>
+        <%= link_to new_organizations_organization_admins_user_path, 
+                    class: "mt-3 inline-block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors flex items-center justify-center" do %>
+          <%= lucide_icon('user-plus', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Add New User
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
