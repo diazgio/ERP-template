@@ -26,20 +26,20 @@
         <p class="text-3xl font-bold text-blue-700"><%= @total_locations %></p>
       </div>
       
-      <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
         <div class="flex items-center mb-2">
-          <%= lucide_icon('check-circle', width: 20, height: 20, 'stroke-width' => 2, class: 'text-green-600 mr-2') %>
-          <h3 class="text-lg font-semibold text-green-900">Active Locations</h3>
+          <%= lucide_icon('check-circle', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-700">Active Locations</h3>
         </div>
-        <p class="text-3xl font-bold text-green-700"><%= @active_locations %></p>
+        <p class="text-3xl font-bold text-blue-600"><%= @active_locations %></p>
       </div>
       
-      <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
         <div class="flex items-center mb-2">
-          <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-purple-600 mr-2') %>
-          <h3 class="text-lg font-semibold text-purple-900">Total Users</h3>
+          <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-700">Total Users</h3>
         </div>
-        <p class="text-3xl font-bold text-purple-700"><%= @total_users_across_locations %></p>
+        <p class="text-3xl font-bold text-blue-600"><%= @total_users_across_locations %></p>
       </div>
     </div>
   </div>
@@ -64,7 +64,7 @@
                 </h3>
                 <p class="text-sm text-gray-600 ml-6"><%= location.city %>, <%= location.state %></p>
               </div>
-              <span class="px-2 py-1 rounded text-xs font-medium flex items-center <%= location.active? ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+              <span class="px-2 py-1 rounded text-xs font-medium flex items-center <%= location.active? ? 'bg-blue-100 text-blue-600' : 'bg-blue-50 text-blue-500' %>">
                 <%= lucide_icon(location.active? ? 'check-circle' : 'x-circle', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
                 <%= location.status.capitalize %>
               </span>
@@ -97,7 +97,7 @@
                   <%= lucide_icon('users', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
                   Team Members: <%= location.team_members.count %>
                 </span>
-                <span class="text-green-600 flex items-center">
+                <span class="text-blue-600 flex items-center">
                   <%= lucide_icon('shield', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
                   Admins: <%= location.location_admins.count %>
                 </span>
@@ -117,7 +117,7 @@
                 <%= link_to organizations_organization_admins_location_path(location), 
                             method: :delete,
                             data: { confirm: "Are you sure? This action cannot be undone." },
-                            class: "text-red-600 hover:text-red-800 text-sm flex items-center" do %>
+                            class: "text-blue-600 hover:text-blue-700 text-sm flex items-center" do %>
                   <%= lucide_icon('trash-2', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
                   Delete
                 <% end %>

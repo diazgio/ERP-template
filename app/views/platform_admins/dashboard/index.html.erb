@@ -1,33 +1,240 @@
 <div class="space-y-6">
+  <!-- Header Section -->
   <div class="bg-white shadow rounded-lg p-6">
-    <h1 class="text-3xl font-bold text-gray-900 mb-6">Platform Administration Dashboard</h1>
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+          <%= lucide_icon('layout-dashboard', width: 32, height: 32, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+          Platform Administration Dashboard
+        </h1>
+        <p class="text-gray-600 mt-1">Overview of the entire platform</p>
+      </div>
+      <div class="text-right">
+        <p class="text-sm text-gray-500">Welcome back,</p>
+        <p class="text-lg font-semibold text-gray-900"><%= Current.user&.full_name %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+      <div class="flex items-center mb-2">
+        <%= lucide_icon('building-2', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+        <h3 class="text-lg font-semibold text-blue-700">Total Organizations</h3>
+      </div>
+      <p class="text-3xl font-bold text-blue-600"><%= @organizations_count %></p>
+      <p class="text-sm text-blue-500 mt-1"><%= @active_organizations %> active</p>
+    </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900">Total Organizations</h3>
-        <p class="text-3xl font-bold text-blue-700"><%= @organizations_count %></p>
+    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+      <div class="flex items-center mb-2">
+        <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+        <h3 class="text-lg font-semibold text-blue-700">Total Users</h3>
       </div>
-      
-      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900">Active Organizations</h3>
-        <p class="text-3xl font-bold text-blue-700"><%= @active_organizations %></p>
+      <p class="text-3xl font-bold text-blue-600"><%= @users_count %></p>
+      <p class="text-sm text-blue-500 mt-1">Platform-wide</p>
+    </div>
+    
+    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+      <div class="flex items-center mb-2">
+        <%= lucide_icon('shield', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+        <h3 class="text-lg font-semibold text-blue-700">System Roles</h3>
       </div>
+      <p class="text-3xl font-bold text-blue-600"><%= Role.count %></p>
+      <p class="text-sm text-blue-500 mt-1">Configured roles</p>
+    </div>
+    
+    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+      <div class="flex items-center mb-2">
+        <%= lucide_icon('map-pin', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+        <h3 class="text-lg font-semibold text-blue-700">Total Locations</h3>
+      </div>
+      <p class="text-3xl font-bold text-blue-600"><%= Location.count %></p>
+      <p class="text-sm text-blue-500 mt-1">All organizations</p>
+    </div>
+  </div>
+
+  <!-- Quick Actions & Recent Activity -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Quick Actions -->
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4 flex items-center">
+        <%= lucide_icon('bolt', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+        Quick Actions
+      </h2>
       
-      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900">Total Users</h3>
-        <p class="text-3xl font-bold text-blue-700"><%= @users_count %></p>
+      <div class="space-y-3">
+        <%= link_to platform_admins_organizations_path, 
+                    class: "block p-4 border border-blue-100 rounded-lg hover:bg-blue-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('building-2', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">Manage Organizations</h3>
+              <p class="text-sm text-gray-500">View, create, and edit organizations</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
+        
+        <%= link_to platform_admins_users_path, 
+                    class: "block p-4 border border-blue-100 rounded-lg hover:bg-blue-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">Manage Users</h3>
+              <p class="text-sm text-gray-500">View and manage all platform users</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
+        
+        <%= link_to platform_admins_roles_path, 
+                    class: "block p-4 border border-blue-100 rounded-lg hover:bg-blue-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('shield', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">Manage Roles</h3>
+              <p class="text-sm text-gray-500">Configure system roles and permissions</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
+        
+        <%= link_to "#", 
+                    class: "block p-4 border border-blue-100 rounded-lg hover:bg-blue-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('settings', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">System Settings</h3>
+              <p class="text-sm text-gray-500">Configure platform-wide settings</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div>
-        <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+    <!-- Recent Organizations -->
+    <div class="bg-white shadow rounded-lg p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold flex items-center">
+          <%= lucide_icon('building-2', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+          Recent Organizations
+        </h2>
+        <%= link_to platform_admins_organizations_path, 
+                    class: "text-blue-600 hover:text-blue-800 text-sm font-medium" do %>
+          View all
+        <% end %>
+      </div>
+      
+      <% if @recent_organizations.any? %>
+        <div class="space-y-3">
+          <% @recent_organizations.each do |organization| %>
+            <div class="flex items-center p-3 border border-blue-100 rounded-lg hover:bg-blue-50 transition-colors">
+              <div class="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center">
+                <%= lucide_icon('building-2', width: 16, height: 16, 'stroke-width' => 2, class: 'text-white') %>
+              </div>
+              <div class="ml-3 flex-1">
+                <%= link_to platform_admins_organization_path(organization), 
+                            class: "text-sm font-medium text-gray-900 hover:text-blue-600" do %>
+                  <%= organization.name %>
+                <% end %>
+                <p class="text-sm text-gray-500"><%= organization.domain %></p>
+              </div>
+              <div class="text-right">
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium <%= organization.active? ? 'bg-blue-100 text-blue-600' : 'bg-blue-50 text-blue-500' %>">
+                  <%= lucide_icon(organization.active? ? 'check-circle' : 'pause-circle', width: 10, height: 10, 'stroke-width' => 2, class: 'mr-1') %>
+                  <%= organization.status.humanize %>
+                </span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <%= lucide_icon('building-2', width: 32, height: 32, 'stroke-width' => 1.5, class: 'text-gray-400 mx-auto mb-2') %>
+          <p class="text-sm text-gray-500">No organizations found</p>
+          <%= link_to new_platform_admins_organization_path, 
+                      class: "mt-2 inline-flex items-center text-sm text-blue-600 hover:text-blue-800" do %>
+            <%= lucide_icon('plus', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-1') %>
+            Create first organization
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- System Overview -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4 flex items-center">
+      <%= lucide_icon('bar-chart', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+      System Overview
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Organizations by Status -->
+      <div class="border border-gray-200 rounded-lg p-4">
+        <h3 class="text-sm font-medium text-gray-900 mb-3">Organizations by Status</h3>
         <div class="space-y-2">
-          <%= link_to "Manage Organizations", platform_admins_organizations_path, 
-                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
-          <%= link_to "Manage Users", platform_admins_users_path, 
-                      class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
-          <%= link_to "Manage Roles", platform_admins_roles_path, 
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Active</span>
+            <span class="text-sm font-medium text-blue-600"><%= Organization.where(status: 'active').count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Inactive</span>
+            <span class="text-sm font-medium text-gray-600"><%= Organization.where(status: 'inactive').count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Suspended</span>
+            <span class="text-sm font-medium text-blue-500"><%= Organization.where(status: 'suspended').count %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roles Distribution -->
+      <div class="border border-gray-200 rounded-lg p-4">
+        <h3 class="text-sm font-medium text-gray-900 mb-3">Roles Distribution</h3>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Platform Admins</span>
+            <span class="text-sm font-medium text-blue-600"><%= Role.where(role_type: 'platform_admin').count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Org Admins</span>
+            <span class="text-sm font-medium text-blue-600"><%= Role.where(role_type: 'organization_admin').count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Team Members</span>
+            <span class="text-sm font-medium text-blue-600"><%= Role.where(role_type: 'team_member').count %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Health -->
+      <div class="border border-gray-200 rounded-lg p-4">
+        <h3 class="text-sm font-medium text-gray-900 mb-3">System Health</h3>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Total Users</span>
+            <span class="text-sm font-medium text-blue-600"><%= User.count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">Total Locations</span>
+            <span class="text-sm font-medium text-blue-600"><%= Location.count %></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600">System Status</span>
+            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-600">
+              <%= lucide_icon('check-circle', width: 10, height: 10, 'stroke-width' => 2, class: 'mr-1') %>
+              Online
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
                       class: "block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" %>
         </div>
       </div>

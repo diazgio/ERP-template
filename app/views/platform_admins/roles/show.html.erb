@@ -1,0 +1,328 @@
+<div class="space-y-6">
+  <!-- Breadcrumb -->
+  <nav class="flex" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <%= link_to platform_admins_roles_path, 
+                    class: "inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600" do %>
+          <%= lucide_icon('shield', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+          System Roles
+        <% end %>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <%= lucide_icon('chevron-right', width: 14, height: 14, 'stroke-width' => 2, class: 'text-gray-400') %>
+          <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2"><%= @role.name %></span>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Header Section -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-start mb-6">
+      <div class="flex items-center">
+        <div class="h-16 w-16 rounded-full bg-blue-600 flex items-center justify-center">
+          <%= lucide_icon(@role.platform_admin? ? 'shield-check' : @role.organization_admin? ? 'users' : 'user', width: 32, height: 32, 'stroke-width' => 2, class: 'text-white') %>
+        </div>
+        <div class="ml-6">
+          <h1 class="text-3xl font-bold text-gray-900"><%= @role.name %></h1>
+          <p class="text-gray-600 flex items-center mt-1">
+            <%= lucide_icon('tag', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+            <%= @role.role_type.humanize %>
+            <% if @role.organization %>
+              <span class="mx-2">•</span>
+              <%= lucide_icon('building-2', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-1') %>
+              <%= @role.organization.name %>
+            <% else %>
+              <span class="mx-2">•</span>
+              <%= lucide_icon('globe', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-1') %>
+              System-wide
+            <% end %>
+          </p>
+          <% if @role.respond_to?(:is_active) && @role.is_active != nil %>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium mt-2 <%= @role.is_active? ? 'bg-blue-100 text-blue-600' : 'bg-blue-50 text-blue-500' %>">
+              <%= lucide_icon(@role.is_active? ? 'check-circle' : 'x-circle', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+              <%= @role.is_active? ? 'Active' : 'Inactive' %>
+            </span>
+          <% else %>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium mt-2 bg-blue-100 text-blue-600">
+              <%= lucide_icon('check-circle', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+              Active
+            </span>
+          <% end %>
+        </div>
+      </div>
+      <div class="flex space-x-3">
+        <%= link_to edit_platform_admins_role_path(@role), 
+                    class: "bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition-colors flex items-center" do %>
+          <%= lucide_icon('edit', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+          Edit Role
+        <% end %>
+        <% unless @role.users.any? %>
+          <%= link_to platform_admins_role_path(@role), 
+                      method: :delete,
+                      data: { confirm: "Are you sure you want to delete this role? This action cannot be undone." },
+                      class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors flex items-center" do %>
+            <%= lucide_icon('trash-2', width: 16, height: 16, 'stroke-width' => 2, class: 'mr-2') %>
+            Delete Role
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-900">Users Assigned</h3>
+        </div>
+        <p class="text-3xl font-bold text-blue-700"><%= @role.users.count %></p>
+        <p class="text-sm text-blue-600 mt-1">Active assignments</p>
+      </div>
+      
+            <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('calendar', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-700">Created</h3>
+        </div>
+        <p class="text-lg font-semibold text-blue-600">
+          <%= @role.created_at.strftime("%b %d, %Y") %>
+        </p>
+        <p class="text-sm text-blue-500 mt-1">
+          <%= time_ago_in_words(@role.created_at) %> ago
+        </p>
+      </div>
+      
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('key', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-700">Permissions</h3>
+        </div>
+        <p class="text-lg font-semibold text-blue-600">
+          <% if @role.permissions.present? %>
+            <%= @role.permissions.keys.count %> permissions
+          <% else %>
+            No specific permissions
+          <% end %>
+        </p>
+        <p class="text-sm text-blue-500 mt-1">Permission set</p>
+      </div>
+      
+      <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('refresh-cw', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-blue-700">Last Updated</h3>
+        </div>
+        <p class="text-lg font-semibold text-blue-600">
+          <%= @role.updated_at.strftime("%b %d, %Y") %>
+        </p>
+        <p class="text-sm text-blue-500 mt-1">
+          <%= time_ago_in_words(@role.updated_at) %> ago
+        </p>
+      </div>
+      
+      <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('key', width: 20, height: 20, 'stroke-width' => 2, class: 'text-purple-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-purple-900">Permissions</h3>
+        </div>
+        <p class="text-lg font-semibold text-purple-700">
+          <% if @role.respond_to?(:permissions) && @role.permissions.present? %>
+            <%= @role.permissions.count %>
+          <% else %>
+            Default
+          <% end %>
+        </p>
+        <p class="text-sm text-purple-600 mt-1">Permission set</p>
+      </div>
+      
+      <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+        <div class="flex items-center mb-2">
+          <%= lucide_icon('refresh-cw', width: 20, height: 20, 'stroke-width' => 2, class: 'text-yellow-600 mr-2') %>
+          <h3 class="text-lg font-semibold text-yellow-900">Last Updated</h3>
+        </div>
+        <p class="text-lg font-semibold text-yellow-700">
+          <%= @role.updated_at.strftime("%b %d, %Y") %>
+        </p>
+        <p class="text-sm text-yellow-600 mt-1">
+          <%= time_ago_in_words(@role.updated_at) %> ago
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Details -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Basic Information -->
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4 flex items-center">
+        <%= lucide_icon('info', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+        Role Details
+      </h2>
+      
+      <dl class="space-y-4">
+        <div>
+          <dt class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('shield', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+            Role Name
+          </dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @role.name %></dd>
+        </div>
+        
+        <% if @role.description.present? %>
+          <div>
+            <dt class="text-sm font-medium text-gray-500 flex items-center">
+              <%= lucide_icon('file-text', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+              Description
+            </dt>
+            <dd class="mt-1 text-sm text-gray-900"><%= @role.description %></dd>
+          </div>
+        <% end %>
+        
+        <div>
+          <dt class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('tag', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+            Role Type
+          </dt>
+          <dd class="mt-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-600">
+              <%= lucide_icon(@role.platform_admin? ? 'shield-check' : @role.organization_admin? ? 'users' : 'user', width: 12, height: 12, 'stroke-width' => 2, class: 'mr-1') %>
+              <%= @role.role_type.humanize %>
+            </span>
+          </dd>
+        </div>
+        
+        <div>
+          <dt class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('building-2', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+            Organization
+          </dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <% if @role.organization %>
+              <%= @role.organization.name %>
+            <% else %>
+              <span class="text-gray-500">System-wide role</span>
+            <% end %>
+          </dd>
+        </div>
+        
+        <div>
+          <dt class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('calendar', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+            Created At
+          </dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= @role.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+        
+        <div>
+          <dt class="text-sm font-medium text-gray-500 flex items-center">
+            <%= lucide_icon('calendar', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+            Last Updated
+          </dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= @role.updated_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4 flex items-center">
+        <%= lucide_icon('activity', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+        Quick Actions
+      </h2>
+      
+      <div class="space-y-3">
+        <%= link_to "#", 
+                    class: "block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-blue-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">View Assigned Users</h3>
+              <p class="text-sm text-gray-500">Browse all users with this role</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
+        
+        <%= link_to edit_platform_admins_role_path(@role), 
+                    class: "block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" do %>
+          <div class="flex items-center">
+            <%= lucide_icon('edit', width: 20, height: 20, 'stroke-width' => 2, class: 'text-green-600 mr-3') %>
+            <div>
+              <h3 class="text-sm font-medium text-gray-900">Edit Role</h3>
+              <p class="text-sm text-gray-500">Update role details and permissions</p>
+            </div>
+            <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+          </div>
+        <% end %>
+        
+        <% if @role.respond_to?(:permissions) && @role.permissions.present? %>
+          <%= link_to "#", 
+                      class: "block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors" do %>
+            <div class="flex items-center">
+              <%= lucide_icon('key', width: 20, height: 20, 'stroke-width' => 2, class: 'text-purple-600 mr-3') %>
+              <div>
+                <h3 class="text-sm font-medium text-gray-900">Manage Permissions</h3>
+                <p class="text-sm text-gray-500">Configure role permissions</p>
+              </div>
+              <%= lucide_icon('chevron-right', width: 16, height: 16, 'stroke-width' => 2, class: 'text-gray-400 ml-auto') %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assigned Users -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-semibold flex items-center">
+        <%= lucide_icon('users', width: 20, height: 20, 'stroke-width' => 2, class: 'text-gray-600 mr-2') %>
+        Users with this Role
+      </h2>
+    </div>
+    
+    <% if @role.users.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% @role.users.includes(:organization).limit(6).each do |user| %>
+          <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center">
+              <%= lucide_icon('user', width: 20, height: 20, 'stroke-width' => 2, class: 'text-white') %>
+            </div>
+            <div class="ml-3 flex-1">
+              <p class="text-sm font-medium text-gray-900"><%= user.full_name %></p>
+              <p class="text-sm text-gray-500"><%= user.email_address %></p>
+              <% if user.organization %>
+                <p class="text-xs text-gray-400"><%= user.organization.name %></p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      
+      <% if @role.users.count > 6 %>
+        <div class="mt-4 text-center">
+          <p class="text-sm text-gray-500">
+            Showing 6 of <%= @role.users.count %> users with this role
+          </p>
+          <%= link_to "#", 
+                      class: "mt-2 inline-flex items-center text-sm text-purple-600 hover:text-purple-800" do %>
+            View all users
+            <%= lucide_icon('chevron-right', width: 14, height: 14, 'stroke-width' => 2, class: 'ml-1') %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="text-center py-8">
+        <%= lucide_icon('users', width: 32, height: 32, 'stroke-width' => 1.5, class: 'text-gray-400 mx-auto mb-2') %>
+        <p class="text-sm text-gray-500">No users assigned to this role</p>
+      </div>
+    <% end %>
+  </div>
+</div>

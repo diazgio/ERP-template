@@ -10,20 +10,29 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="platform-admin-layout flex">
-    <%= render "shared/plataform_header" %>
-    <main class="container mx-auto py-6 px-4">
-      <% if flash.any? %>
-        <div class="mb-4">
-          <% flash.each do |type, message| %>
-            <div class="alert alert-<%= type == 'notice' ? 'success' : 'error' %> bg-<%= type == 'notice' ? 'green' : 'red' %>-100 border border-<%= type == 'notice' ? 'green' : 'red' %>-400 text-<%= type == 'notice' ? 'green' : 'red' %>-700 px-4 py-3 rounded mb-2">
-              <%= message %>
-            </div>
-          <% end %>
-        </div>
-      <% end %>
+  <body class="platform-admin-layout bg-gray-100 min-h-screen">
+    <%= render "shared/platform_header" %>
+    
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+      <div class="container mx-auto py-8 px-6">
+        <!-- Flash Messages -->
+        <% if flash.any? %>
+          <div class="mb-6">
+            <% flash.each do |type, message| %>
+              <div class="alert mb-3 p-4 rounded-lg border-l-4 bg-blue-50 border-blue-600 text-blue-700">
+                <div class="flex items-center">
+                  <%= lucide_icon(type == 'notice' ? 'check-circle' : 'alert-circle', width: 20, height: 20, 'stroke-width' => 2, class: 'mr-3') %>
+                  <span class="font-medium"><%= message %></span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
 
-      <%= yield %>
+        <!-- Page Content -->
+        <%= yield %>
+      </div>
     </main>
   </body>
 </html>

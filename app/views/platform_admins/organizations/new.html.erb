@@ -1,0 +1,36 @@
+<div class="space-y-6">
+  <!-- Breadcrumb -->
+  <nav class="flex" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <%= link_to platform_admins_organizations_path, 
+                    class: "inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600" do %>
+          <%= lucide_icon('building-2', width: 14, height: 14, 'stroke-width' => 2, class: 'mr-2') %>
+          Organizations
+        <% end %>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <%= lucide_icon('chevron-right', width: 14, height: 14, 'stroke-width' => 2, class: 'text-gray-400') %>
+          <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2">New Organization</span>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Header Section -->
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex items-center">
+      <div class="h-12 w-12 rounded-full bg-blue-600 flex items-center justify-center">
+        <%= lucide_icon('plus', width: 20, height: 20, 'stroke-width' => 2, class: 'text-white') %>
+      </div>
+      <div class="ml-4">
+        <h1 class="text-3xl font-bold text-gray-900">Create New Organization</h1>
+        <p class="text-gray-600 mt-1">Add a new organization to the platform</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <%= render 'form', organization: @organization %>
+</div>
